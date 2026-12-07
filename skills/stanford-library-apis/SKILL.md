@@ -101,15 +101,16 @@ Examples:
 - All libraries: `https://library-hours.stanford.edu/libraries.json`
 - One library: `https://library-hours.stanford.edu/libraries/green.json`
 - One location: `https://library-hours.stanford.edu/libraries/green/locations/information-center.json`
-- Date range: `.../libraries/green.json?from=2019-08-01&to=2019-08-07`
+- Date range: `https://library-hours.stanford.edu/libraries/green.json?from=2025-12-01&to=2025-12-07`
 
-No dates → current calendar week. Only `from` → single day.
+No dates → current calendar week. Only `from` → single day. Dates a few years back return HTTP 400 (the `from=2019-08-01` example in the upstream docs does), so use recent dates.
 
 **Legacy deprecated**
 ```
 GET /api/v1/library/{library_id}/location/{location_id}/hours/for/{when}
 ```
 `when` = `today` or ISO date.
+Example: `https://library-hours.stanford.edu/api/v1/library/green/location/information-center/hours/for/today`
 
 ### PURL
 **Persistent access**
@@ -142,7 +143,12 @@ When user requests:
 Always validate object ID format and handle access errors. Provide example curl commands and explain parameters.
 
 ## Output Format
-Provide clear request URLs, parameters table, example curl, and response description. Cite docs at https://api.library.stanford.edu/docs/<api>/api/.
+Provide clear request URLs, parameters table, example curl, and response description. Cite the docs page for the API used:
+- Digital Stacks: https://api.library.stanford.edu/docs/digital-stacks/api/
+- Embed: https://api.library.stanford.edu/docs/embed/api/
+- IIIF: https://api.library.stanford.edu/docs/iiif/api/
+- Library Hours: https://api.library.stanford.edu/docs/library-hours/api/
+- PURL: https://api.library.stanford.edu/docs/purl/api/
 
 ## Notes
 - Access controls may restrict Digital Stacks downloads.
